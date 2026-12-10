@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "observedVia": "cli",
+  "tool": {
+    "name": "brain.list",
+    "description": "Find Brains you own and readable Brains you subscribe to. Match their names as shown in Hipo or their original names. Use relationship to distinguish subscriptions from owned or Featured Brains. Entries with an intro may include suggestedQuestions, which are question text for that brainName. Follow nextCursor with the same query. Use the returned brainName with library.search to search just that Brain. Does not consume Recall.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  }
+}

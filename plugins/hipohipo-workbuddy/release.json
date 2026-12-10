@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "version": "1.0.30",
+  "sourceCommit": "7774eb43f5941faa024fa8a5042072e5975bd33a",
+  "host": "workbuddy",
+  "platform": "universal",
+  "platforms": [
+    "macos-arm64",
+    "macos-amd64",
+    "linux-amd64",
+    "linux-arm64",
+    "windows-amd64",
+    "windows-arm64"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "observedVia": "cli",
+  "tool": {
+    "name": "library.search",
+    "description": "Search the displayed Brain for the question the user submitted in a new chat turn. Pass --expect-account with the account ID from sign-in. An initial search uses Recall. Use the excerpts and their sources to answer in chat.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "brainName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Exact Brain name shown with the question."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cursor": {
+          "type": "string"
+        }
+      },
+      "required": ["query", "brainName"],
+      "additionalProperties": false
+    }
+  }
+}
