@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "hipohipo-staging": {
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/scripts/start.mjs",
+        "mcp",
+        "--host",
+        "cursor"
+      ],
+      "cwd": "${CURSOR_PLUGIN_ROOT}",
+      "env": {
+        "CURSOR_CONFIG_DIR": "${env:CURSOR_CONFIG_DIR}",
+        "VSCODE_APPDATA": "${env:VSCODE_APPDATA}",
+        "VSCODE_PORTABLE": "${env:VSCODE_PORTABLE}",
+        "XDG_CONFIG_HOME": "${env:XDG_CONFIG_HOME}"
+      }
+    }
+  }
+}

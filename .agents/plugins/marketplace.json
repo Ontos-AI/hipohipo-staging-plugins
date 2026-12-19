@@ -1,0 +1,16 @@
+{
+  "name": "hipohipo-staging-plugins",
+  "owner": {
+    "name": "Hipohipo"
+  },
+  "plugins": [
+    {
+      "name": "hipohipo-staging",
+      "source": {
+        "source": "local",
+        "path": "./packages/hipohipo"
+      },
+      "description": "Search Hipohipo memory and documents, capture conversations, and save documents you choose. Requires Node.js in the host for first use and upgrades. For direct Hipohipo CLI installation without Node.js visit https://staging.hipohipo.ai/install.md."
+    }
+  ]
+}

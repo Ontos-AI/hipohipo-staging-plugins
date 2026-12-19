@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "hipohipo-staging": {
+      "command": "node",
+      "args": [
+        "${CODEBUDDY_PLUGIN_ROOT}/scripts/start.mjs",
+        "mcp",
+        "--host",
+        "workbuddy"
+      ],
+      "defer_loading": false
+    }
+  }
+}

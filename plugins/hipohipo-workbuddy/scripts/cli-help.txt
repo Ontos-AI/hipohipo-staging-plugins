@@ -1,0 +1,53 @@
+Hipohipo - memory and document capture for Cursor, Claude Code, Codex, and WorkBuddy
+
+Usage: node scripts/start.mjs COMMAND [OPTIONS]
+
+Commands: login | login-device | logout | auth-status | trust [status|apply|renew] | mcp |
+          status | version | runtime-status |
+          telemetry status|enable|disable | share | share-retry
+          notification status|enable|disable
+Tools:    tools list --host HOST
+          tools describe TOOL --host HOST
+          tools call TOOL --host HOST [--expect-account ACCOUNT] [--thread-id ID] [--args-json JSON | --args-stdin]
+          Use --configuration-root PATH from the install result for the selected profile.
+          List and describe are offline. Call uses the selected account and emits one JSON
+          outcome with observedVia=cli. Confirm the current chat separately with MCP auth.status.
+Host: host-hook --host claude-code|codex|workbuddy --event EVENT
+Documents: document-transfer --host codex --operation-id ID --file ABSOLUTE_PATH
+           document-permission --host codex (trusted Codex PermissionRequest Hook)
+Document transfer sends the original bytes only for a retained, authorized operation.
+
+Options:
+  --help, -h                  Show help without preparing a runtime or instance
+  --host HOST                 Active client: cursor, workbuddy, codex or claude-code
+  --reuse-auth-from HOST      Reuse a grant from an already authorized client
+  --reuse-only                Reuse authorization or report its absence without browser consent
+  --device, --headless        Use device authorization for login
+  --timeout-seconds 1..600     Total login timeout (default 600 seconds)
+  --event EVENT               Native Hook event
+  --session-id ID             Current native Claude session for sharing
+  --operation-id ID           Retry an existing immutable share operation
+
+Advanced diagnostic overrides:
+  --configuration-root PATH   Verified absolute source configuration root
+  --source-configuration-root PATH  Verified source root for authorization diagnostics
+
+Examples (replace HOST with the verified active client):
+  node scripts/start.mjs auth-status --host HOST
+  node scripts/start.mjs status --host HOST
+  node scripts/start.mjs login --host HOST
+auth-status checks authorization; status reports local capture diagnostics.
+The program resolves host locations; normal login does not require a configuration root.
+Profiles of the same host share authorization and local account selection.
+Cursor uses the Claude Code host area. Each Hipo account retains its own history
+and upload queue.
+
+Notifications (all hosts):
+  node scripts/start.mjs notification status --host HOST
+  node scripts/start.mjs notification disable --host HOST
+  node scripts/start.mjs notification enable --host HOST
+Disable ignores new and cached notifications for this host. Status reports any pending
+message and version advisory. These controls do not change automatic updates.
+
+Requires Node.js in the host for first use and upgrades. For direct Hipohipo CLI installation without Node.js visit https://staging.hipohipo.ai/install.md.
+Verify or restore the pinned Hipohipo CLI with node scripts/prepare.mjs.

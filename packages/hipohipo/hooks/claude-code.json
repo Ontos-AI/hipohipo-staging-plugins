@@ -1,0 +1,214 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "^(mcp__(plugin_hipohipo-staging_)?hipohipo-staging__source[._]parse_background|Bash|Read)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "document-permission",
+              "--host",
+              "claude-code",
+              "--event",
+              "PermissionRequest"
+            ],
+            "timeout": 120,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "PreCompact"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "PreToolUse"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__(plugin_hipohipo-staging_)?hipohipo-staging__task[._]dispatch$|^MCP:task[.]dispatch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "PreToolUse"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__(plugin_hipohipo-staging_)?hipohipo-staging__source[._](parse_background|create)$|^MCP:source[.](parse_background|create)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "document-permission",
+              "--host",
+              "claude-code",
+              "--event",
+              "PreToolUse"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "SessionEnd"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "SessionStart"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "Stop"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "StopFailure"
+            ],
+            "timeout": 5,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/start.mjs",
+              "host-hook",
+              "--host",
+              "claude-code",
+              "--event",
+              "UserPromptSubmit"
+            ],
+            "timeout": 35,
+            "async": false,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}
