@@ -1,0 +1,4 @@
+# Native marketplace checkouts must preserve the verified archive payload.
+/packages/hipohipo/** -text
+/packages/hipohipo-antigravity/** -text
+/plugins/hipohipo-workbuddy/** -text

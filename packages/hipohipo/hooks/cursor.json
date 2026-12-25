@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterAgentResponse": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" hook --host cursor --event afterAgentResponse",
+        "timeout": 5
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" document-permission --host cursor --event beforeShellExecution",
+        "timeout": 120,
+        "matcher": "document-transfer"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" hook --host cursor --event beforeSubmitPrompt",
+        "timeout": 30
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" hook --host cursor --event postToolUse",
+        "timeout": 5,
+        "matcher": "Shell"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" document-permission --host cursor --event preToolUse",
+        "timeout": 120,
+        "matcher": "Shell"
+      },
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" document-permission --host cursor --event preToolUse",
+        "timeout": 120,
+        "matcher": "MCP:source.parse_background"
+      },
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" document-permission --host cursor --event preToolUse",
+        "timeout": 120,
+        "matcher": "MCP:source.create"
+      },
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" task-dispatch-hook --host cursor --event preToolUse",
+        "timeout": 5,
+        "matcher": "MCP:task.dispatch"
+      },
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" task-dispatch-hook --host cursor --event preToolUse",
+        "timeout": 5,
+        "matcher": "MCP:task.send"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" hook --host cursor --event sessionEnd",
+        "timeout": 5
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" hook --host cursor --event sessionStart",
+        "timeout": 5
+      }
+    ],
+    "stop": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT}/scripts/start.mjs\" hook --host cursor --event stop",
+        "timeout": 5
+      }
+    ]
+  }
+}
